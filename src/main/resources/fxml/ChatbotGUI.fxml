@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.codealpha.chatbot.ChatbotController"
+      styleClass="main-container">
+    
+    <!-- Title Bar -->
+    <HBox styleClass="title-bar">
+        <HBox styleClass="title-content">
+            <Label text="🤖 AI Chatbot" styleClass="title-label"/>
+            <Label text="Professional Assistant" styleClass="subtitle-label"/>
+        </HBox>
+        <HBox styleClass="window-controls">
+            <Button fx:id="minimizeBtn" text="─" styleClass="window-btn minimize-btn" onAction="#minimizeWindow"/>
+            <Button fx:id="closeBtn" text="✕" styleClass="window-btn close-btn" onAction="#closeWindow"/>
+        </HBox>
+    </HBox>
+    
+    <!-- Main Content -->
+    <VBox styleClass="content-container">
+        
+        <!-- Chat Area -->
+        <ScrollPane fx:id="chatScrollPane" styleClass="chat-scroll-pane" VBox.vgrow="ALWAYS">
+            <VBox fx:id="chatContainer" styleClass="chat-container"/>
+        </ScrollPane>
+        
+        <!-- Input Area -->
+        <VBox styleClass="input-container">
+            <HBox styleClass="input-row">
+                <TextField fx:id="messageInput" promptText="Type your message here..." 
+                          styleClass="message-input" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="sendBtn" text="Send" styleClass="send-btn" onAction="#sendMessage"/>
+            </HBox>
+            
+            <!-- Training Panel -->
+            <VBox fx:id="trainingPanel" styleClass="training-panel" visible="false">
+                <Label text="Train AI" styleClass="training-title"/>
+                <HBox styleClass="training-row">
+                    <TextField fx:id="questionInput" promptText="Question..." styleClass="training-input" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="answerInput" promptText="Answer..." styleClass="training-input" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="trainBtn" text="Train" styleClass="train-btn" onAction="#trainAI"/>
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- Status Bar -->
+        <HBox styleClass="status-bar">
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+            <HBox styleClass="status-controls">
+                <Button fx:id="trainingToggleBtn" text="Training Mode" styleClass="toggle-btn" onAction="#toggleTraining"/>
+                <Button fx:id="statsBtn" text="Stats" styleClass="stats-btn" onAction="#showStats"/>
+            </HBox>
+        </HBox>
+    </VBox>
+</VBox> 
